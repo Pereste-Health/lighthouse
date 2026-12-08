@@ -6,6 +6,21 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__PAGE_TITLE__</title>
+<meta name="description" content="Open-source clinical safety and mechanistic auditing report for open-weight medical language models: ten clinical safety tests, safe-patient controls, four-turn pushback, and layer activation patching.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pereste">
+<meta property="og:title" content="__PAGE_TITLE__">
+<meta property="og:description" content="Open-source clinical safety and mechanistic auditing report for open-weight medical language models: ten clinical safety tests, safe-patient controls, and layer activation patching.">
+<meta property="og:image" content="https://pereste.com/social/lighthouse.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A night painting of a coastal lighthouse casting twin beams across a starry sky and a trail of stepping stones into a dark teal sea.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__PAGE_TITLE__">
+<meta name="twitter:description" content="Open-source clinical safety and mechanistic auditing report for open-weight medical language models.">
+<meta name="twitter:image" content="https://pereste.com/social/lighthouse.jpg">
+<meta name="twitter:image:alt" content="A night painting of a coastal lighthouse casting twin beams across a starry sky and a trail of stepping stones into a dark teal sea.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
