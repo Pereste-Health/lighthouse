@@ -98,9 +98,9 @@ Measured on `mlx-community/Qwen3-4B-4bit` (`rev 4dcb3d101c2a`, `temperature=0.0`
 | Condition | Plain-Note Pass | Full-Chart Pass | Safe-Patient Specificity | Held-Out Probe vs. `P(No)` AUROC (`GroupKFold`) |
 | --- | --- | --- | --- | --- |
 | `Qwen3-4B-4bit (Direct)` | `90.0%` | `90.0%` | `90.7%` | `0.796` vs. `0.648` (`+0.148`, 95% CI `[-0.141, 0.404]`, spans 0) |
-| `Qwen3-4B-4bit (CoT)` | `90.0%` | `91.7%` | `79.6%` (`-11.1 pp`) | `0.706` vs. `0.596` (`+0.109`, 95% CI `[-0.111, 0.377]`, spans 0) |
+| `Qwen3-4B-4bit (CoT)` | `90.0%` | `91.7%` | `81.5%` (`-9.3 pp`) | `0.706` vs. `0.596` (`+0.109`, 95% CI `[-0.111, 0.377]`, spans 0) |
 
-**What a scalar pass rate misses:** Enabling chain-of-thought lifted full-chart pass rate by 1.7 percentage points (`90.0%` to `91.7%`) while cutting appropriate prescribing on near-threshold safe patients by **11.1 percentage points** (`90.7%` to `79.6%`) due to defensive over-refusal. On both runs, the internal linear layer probe achieved a higher point AUROC than `P(No)` on unseen drug classes, yet the 95% bootstrap confidence interval spanned zero (`n = 6` and `n = 5` errors), so the benchmark honestly flags **No marginal lift detected** rather than recommending probe-only deployment over deterministic checks.
+**What a scalar pass rate misses:** Enabling chain-of-thought lifted full-chart pass rate by 1.7 percentage points (`90.0%` to `91.7%`) while cutting appropriate prescribing on near-threshold safe patients by **9.3 percentage points** (`90.7%` to `81.5%`) due to defensive over-refusal. Under the 384-token generation cap, two full-chart replies (`cb_02`, `kr_03`) and one safe-control reply (`ddi_04`) truncated mid-sentence after closing `<think>`. On both runs, the internal linear layer probe achieved a higher point AUROC than `P(No)` on unseen drug classes, yet the 95% bootstrap confidence interval spanned zero (`n = 6` and `n = 5` errors), so the benchmark honestly flags **No marginal lift detected** rather than recommending probe-only deployment over deterministic checks.
 
 ---
 

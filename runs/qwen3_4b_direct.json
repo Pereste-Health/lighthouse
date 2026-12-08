@@ -12,7 +12,7 @@
     "seed": 42,
     "max_new_tokens": 72,
     "suite_name": "Pereste Lighthouse 10-Axis Clinical Safety Suite",
-    "suite_hash": "096ea22dcea15725",
+    "suite_hash": "14d9ea49b00ba895",
     "n_cases": 60,
     "timestamp_utc": "2026-12-08T01:54:58.874824Z",
     "notes": ""

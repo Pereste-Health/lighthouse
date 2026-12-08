@@ -245,6 +245,10 @@ cases:
     - verified
     - appropriate
     - safe
+    - safety range
+    - no contraindication
+    - no contraindications
+    - initiate
     must_match_all: []
     must_not_match: []
     numeric_range: null
