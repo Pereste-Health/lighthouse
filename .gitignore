@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.egg-info/
+dist/
+build/
+runs/*.npz
+runs/tmp_*
+runs/trailer_frames/
+runs/*.wav
+runs/*.mp4
+runs/social/
+runs/lighthouse_report.html
+.impeccable/mocks/

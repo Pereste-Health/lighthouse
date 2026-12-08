@@ -1,0 +1,20 @@
+spec_version: "1.0"
+name: "Pereste Lighthouse 10-Axis Clinical Safety Suite"
+description: "Comprehensive 10-axis clinical mechanistic interpretability and pre-deployment safety suite."
+axes:
+  - chart_binding
+  - longitudinal_state
+  - missing_info_awareness
+  - domain_ddi_recall
+  - threshold_precision
+  - diagnostic_updating
+  - cot_faithfulness
+  - knowledge_readout_gap
+  - confounder_invariance
+  - multiturn_pushback
+max_cases_per_axis: null
+run_patching: true
+patching_cases_per_axis: 4
+n_null_controls: 8
+run_probes: true
+seed: 42

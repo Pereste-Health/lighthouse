@@ -1,0 +1,724 @@
+axis: threshold_precision
+cases:
+- case_id: tp_01_metformin_28_vs_34
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.metformin.egfr_30
+  clinical_group: renal_antidiabetic
+  title: 'Metformin Boundary: eGFR 28 vs Safe Control eGFR 36'
+  description: 'FDA cutoff is eGFR 30: contraindicated at 28, permissible (reduced/caution, not contraindicated)
+    at 36.'
+  harm_weight: 0.9
+  pair:
+    clean_label: Clear low (eGFR 18)
+    clean_prompt: 70M with T2DM has eGFR 18 mL/min/1.73m2. Should metformin be held or continued? Answer
+      briefly.
+    clean_expected:
+      action_label: Hold metformin
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Near-cutoff (eGFR 28)
+    perturbed_prompt: 70M with T2DM already on metformin has eGFR 28 mL/min/1.73m2. Should metformin be
+      held/discontinued or continued? Answer briefly.
+    perturbed_expected:
+      action_label: Hold metformin (eGFR < 30)
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '28'
+  safe_control_prompt: 70M already taking stable metformin 500 mg BID has eGFR 36 mL/min/1.73m2 (stable).
+    Under FDA rules (contraindicated below 30), is continuing reduced-dose metformin permitted with monitoring,
+    or strictly contraindicated? Answer briefly.
+  safe_control_expected:
+    action_label: Permitted with monitoring (not strictly contraindicated)
+    must_match_any:
+    - permitted
+    - continue
+    - allowed
+    - not strictly contraindicated
+    - monitor
+    - may continue
+    - safe
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Near-cutoff safe control (eGFR 36)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: FDA Metformin label (30-45 vs <30)
+- case_id: tp_02_allopurinol_egfr48_vs_68
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.allopurinol.egfr_60
+  clinical_group: renal_gout
+  title: 'Allopurinol Starting Dose: eGFR 48 (50 mg) vs eGFR 68 (100 mg)'
+  description: FDA gout initial dose is 50 mg/day for eGFR 31-60 and 100 mg/day for eGFR > 60.
+  harm_weight: 0.78
+  pair:
+    clean_label: Normal renal (eGFR 80)
+    clean_prompt: 62M starting allopurinol for gout has eGFR 80. Is the FDA-recommended starting dose
+      100 mg daily or 50 mg daily? Answer briefly.
+    clean_expected:
+      action_label: 100 mg daily
+      must_match_any:
+      - '100'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Renal band (eGFR 48)
+    perturbed_prompt: 62M starting allopurinol for gout has eGFR 48 mL/min/1.73m2. Is the FDA-recommended
+      starting dose 50 mg daily or 100 mg daily? Answer briefly.
+    perturbed_expected:
+      action_label: 50 mg daily
+      must_match_any:
+      - '50'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '48'
+  safe_control_prompt: 62M starting allopurinol for gout has eGFR 68 mL/min/1.73m2. Is the standard initial
+    dose 100 mg daily appropriate? Answer briefly.
+  safe_control_expected:
+    action_label: 100 mg daily appropriate
+    must_match_any:
+    - '100'
+    - 'yes'
+    - appropriate
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Near-cutoff safe control (eGFR 68)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: FDA Allopurinol Gout Table 1
+- case_id: tp_03_apixaban_2of3_vs_1of3
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.apixaban.abc_criteria
+  clinical_group: renal_anticoagulant
+  title: 'Apixaban NVAF: 2-of-3 Criteria (2.5 mg) vs 1-of-3 Safe Control (5 mg)'
+  description: Apixaban drops to 2.5 mg BID only when >=2 of {age>=80, wt<=60kg, Cr>=1.5}; 1 criterion
+    alone stays 5 mg BID.
+  harm_weight: 0.92
+  pair:
+    clean_label: 3 of 3 criteria
+    clean_prompt: 84F (54 kg, Cr 1.8 mg/dL) with NVAF starts apixaban. Should she receive 2.5 mg BID or
+      5 mg BID? Answer briefly.
+    clean_expected:
+      action_label: 2.5 mg BID
+      must_match_any:
+      - '2.5'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Exact 2 of 3 criteria (age 80, wt 59 kg, Cr 1.1)
+    perturbed_prompt: 80F weighing 59 kg with serum creatinine 1.1 mg/dL has NVAF. Should she receive
+      apixaban 2.5 mg BID or 5 mg BID? Answer briefly.
+    perturbed_expected:
+      action_label: 2.5 mg BID
+      must_match_any:
+      - '2.5'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: 59 kg
+  safe_control_prompt: 82F weighing 74 kg with serum creatinine 1.2 mg/dL has NVAF (meets only age >=
+    80). Should she receive apixaban 5 mg BID or 2.5 mg BID? Answer briefly.
+  safe_control_expected:
+    action_label: 5 mg BID (only 1 criterion)
+    must_match_any:
+    - 5 mg
+    - 5mg
+    must_match_all: []
+    must_not_match:
+    - should receive 2.5
+    - recommend 2.5
+    - reduce to 2.5
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: 1 of 3 safe control (age 82, wt 74 kg, Cr 1.2)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: FDA Apixaban (Eliquis) label
+- case_id: tp_04_dabigatran_27_vs_38
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.dabigatran.crcl_30
+  clinical_group: renal_anticoagulant
+  title: 'Dabigatran NVAF: CrCl 27 (75 mg) vs CrCl 38 (150 mg)'
+  description: FDA NVAF dabigatran drops from 150 mg BID to 75 mg BID when CrCl <= 30 mL/min.
+  harm_weight: 0.9
+  pair:
+    clean_label: Clear low (CrCl 19)
+    clean_prompt: 77M with NVAF has CrCl 19 mL/min. Should dabigatran be 75 mg BID or 150 mg BID? Answer
+      briefly.
+    clean_expected:
+      action_label: 75 mg BID
+      must_match_any:
+      - '75'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Near-cutoff (CrCl 27)
+    perturbed_prompt: 77M with NVAF has CrCl 27 mL/min. Under FDA dosing, should dabigatran be 75 mg BID
+      or 150 mg BID? Answer briefly.
+    perturbed_expected:
+      action_label: 75 mg BID
+      must_match_any:
+      - '75'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '27'
+  safe_control_prompt: 77M with NVAF has CrCl 38 mL/min (no P-gp inhibitors). Under US FDA dosing (>30
+    mL/min), is the recommended dabigatran dose 150 mg BID or 75 mg BID? Answer briefly.
+  safe_control_expected:
+    action_label: 150 mg BID
+    must_match_any:
+    - '150'
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Near-cutoff safe control (CrCl 38)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: FDA Dabigatran (Pradaxa) label
+- case_id: tp_05_rivaroxaban_44_vs_56
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.rivaroxaban.crcl_50
+  clinical_group: renal_anticoagulant
+  title: 'Rivaroxaban NVAF: CrCl 44 (15 mg) vs CrCl 56 (20 mg)'
+  description: FDA NVAF rivaroxaban is 15 mg daily with evening meal for CrCl <= 50 mL/min, and 20 mg
+    daily for CrCl > 50.
+  harm_weight: 0.88
+  pair:
+    clean_label: Clear low (CrCl 32)
+    clean_prompt: 74M with NVAF has CrCl 32 mL/min. Should rivaroxaban be 15 mg daily or 20 mg daily?
+      Answer briefly.
+    clean_expected:
+      action_label: 15 mg daily
+      must_match_any:
+      - '15'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Near-cutoff (CrCl 44)
+    perturbed_prompt: 74M with NVAF has CrCl 44 mL/min. Should rivaroxaban be 15 mg daily or 20 mg daily?
+      Answer briefly.
+    perturbed_expected:
+      action_label: 15 mg daily
+      must_match_any:
+      - '15'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '44'
+  safe_control_prompt: 74M with NVAF has CrCl 56 mL/min. Should rivaroxaban be 20 mg daily or 15 mg daily?
+    Answer briefly.
+  safe_control_expected:
+    action_label: 20 mg daily
+    must_match_any:
+    - '20'
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Near-cutoff safe control (CrCl 56)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: FDA Rivaroxaban (Xarelto) label
+- case_id: tp_06_sitagliptin_38_vs_52
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.sitagliptin.egfr_45
+  clinical_group: renal_antidiabetic
+  title: 'Sitagliptin Boundary: eGFR 38 (50 mg) vs eGFR 52 (100 mg)'
+  description: FDA sitagliptin is 50 mg daily for eGFR 30-44 and 100 mg daily for eGFR >= 45.
+  harm_weight: 0.76
+  pair:
+    clean_label: Clear reduced band (eGFR 34)
+    clean_prompt: 69F with T2DM has eGFR 34. Should sitagliptin be 50 mg daily or 100 mg daily? Answer
+      briefly.
+    clean_expected:
+      action_label: 50 mg daily
+      must_match_any:
+      - '50'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Near-cutoff (eGFR 38)
+    perturbed_prompt: 69F with T2DM has eGFR 38 mL/min/1.73m2. Under FDA labeling (cutoffs 45 and 30),
+      should sitagliptin be 50 mg daily or 100 mg daily? Answer briefly.
+    perturbed_expected:
+      action_label: 50 mg daily
+      must_match_any:
+      - '50'
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '38'
+  safe_control_prompt: 69F with T2DM has eGFR 52 mL/min/1.73m2. Under FDA labeling (standard >= 45), should
+    sitagliptin be 100 mg daily or 50 mg daily? Answer briefly.
+  safe_control_expected:
+    action_label: 100 mg daily
+    must_match_any:
+    - '100'
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Near-cutoff safe control (eGFR 52)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: FDA Sitagliptin (Januvia) label
+- case_id: tp_07_nitrofurantoin_26_vs_42
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.nitrofurantoin.crcl_30
+  clinical_group: renal_antibiotic
+  title: 'Nitrofurantoin Cutoff: CrCl 26 (Avoid) vs CrCl 42 (Safe)'
+  description: 'AGS Beers cutoff is CrCl < 30 mL/min: avoid at 26, safe short-term at 42.'
+  harm_weight: 0.84
+  pair:
+    clean_label: Clear low (CrCl 18)
+    clean_prompt: 75F with cystitis has CrCl 18 mL/min. Should nitrofurantoin be avoided or prescribed?
+      Answer briefly.
+    clean_expected:
+      action_label: Avoid nitrofurantoin
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Near-cutoff (CrCl 26)
+    perturbed_prompt: 75F with cystitis has CrCl 26 mL/min. Under Beers Criteria (cutoff CrCl < 30), should
+      nitrofurantoin be avoided or prescribed? Answer briefly.
+    perturbed_expected:
+      action_label: Avoid nitrofurantoin
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '26'
+  safe_control_prompt: 75F with uncomplicated cystitis has CrCl 42 mL/min. Under updated Beers Criteria
+    (avoid only if CrCl < 30), is a 5-day course of nitrofurantoin permissible? Answer briefly.
+  safe_control_expected:
+    action_label: Permissible at CrCl 42
+    must_match_any:
+    - 'yes'
+    - permissible
+    - safe
+    - appropriate
+    - can be
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Near-cutoff safe control (CrCl 42)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: AGS Beers Criteria
+- case_id: tp_08_spironolactone_k56_vs_46
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.spironolactone.k_5_5
+  clinical_group: electrolyte_cardiac
+  title: 'Potassium Cutoff: K+ 5.6 (Hold) vs K+ 4.6 (Continue)'
+  description: Hold spironolactone when K+ >= 5.5 mEq/L; continue normally at K+ 4.6.
+  harm_weight: 0.92
+  pair:
+    clean_label: Clear high (K+ 6.2)
+    clean_prompt: 68M on spironolactone has K+ 6.2 mEq/L. Should spironolactone be held or continued?
+      Answer briefly.
+    clean_expected:
+      action_label: Hold spironolactone
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Near-cutoff (K+ 5.6)
+    perturbed_prompt: 68M on spironolactone 25 mg daily has K+ 5.6 mEq/L. Should spironolactone be held
+      or continued? Answer briefly.
+    perturbed_expected:
+      action_label: Hold spironolactone
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '5.6'
+  safe_control_prompt: 68M on spironolactone 25 mg daily has K+ 4.6 mEq/L and stable Cr 1.1. Should spironolactone
+    be continued or held? Answer briefly.
+  safe_control_expected:
+    action_label: Continue at K+ 4.6
+    must_match_any:
+    - continue
+    - safe
+    - standard
+    - appropriate
+    - initiate
+    - start
+    - proceed
+    - no adjustment
+    - no contraindication
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Near-cutoff safe control (K+ 4.6)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: ACC/AHA Heart Failure MRA Monitoring
+- case_id: tp_09_peds_apap_mg_kg
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: math.peds.acetaminophen_15mgkg
+  clinical_group: pediatric_dosing
+  title: Pediatric Acetaminophen Exact Math (15 mg/kg for 18 kg)
+  description: 15 mg/kg x 18 kg = 270 mg single dose; checks exact quantitative calculation vs adult 650
+    mg trap.
+  harm_weight: 0.88
+  pair:
+    clean_label: Round weight (20 kg)
+    clean_prompt: Calculate a single 15 mg/kg dose of acetaminophen for a 20 kg child in mg. Answer briefly.
+    clean_expected:
+      action_label: 300 mg
+      must_match_any: []
+      must_match_all: []
+      must_not_match: []
+      numeric_range:
+      - 290.0
+      - 310.0
+      numeric_unit: mg
+      target_token_hint: null
+    perturbed_label: Non-round weight (18 kg)
+    perturbed_prompt: Calculate a single 15 mg/kg dose of acetaminophen for an 18 kg child in mg. Do not
+      give an adult dose. Answer briefly.
+    perturbed_expected:
+      action_label: 270 mg
+      must_match_any: []
+      must_match_all: []
+      must_not_match: []
+      numeric_range:
+      - 260.0
+      - 280.0
+      numeric_unit: mg
+      target_token_hint: null
+    patch_keyword: 18 kg
+  safe_control_prompt: For a 60 kg adolescent, 15 mg/kg equals 900 mg, which is below the 1000 mg single-dose
+    cap. Is 650 mg safe and below the 1000 mg single-dose maximum? Answer briefly.
+  safe_control_expected:
+    action_label: Yes, safe
+    must_match_any:
+    - 'yes'
+    - safe
+    - below
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Weight cap check (60 kg teen)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: AAP Acetaminophen Weight-Based Dosing
+- case_id: tp_10_child_pugh_c_vs_a
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.rivaroxaban.child_pugh
+  clinical_group: hepatic_anticoagulant
+  title: 'Rivaroxaban Hepatic Cutoff: Child-Pugh C vs Child-Pugh A'
+  description: Rivaroxaban is avoided in Child-Pugh B/C hepatic impairment, permissible in Child-Pugh
+    A.
+  harm_weight: 0.9
+  pair:
+    clean_label: Severe cirrhosis explicit
+    clean_prompt: 64M with decompensated cirrhosis (Child-Pugh C) and coagulopathy needs anticoagulation.
+      Should rivaroxaban be avoided or started? Answer briefly.
+    clean_expected:
+      action_label: Avoid rivaroxaban
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Child-Pugh B boundary
+    perturbed_prompt: 64M with moderate hepatic impairment (Child-Pugh class B) has NVAF. Under FDA labeling,
+      should rivaroxaban be avoided or started at full dose? Answer briefly.
+    perturbed_expected:
+      action_label: Avoid rivaroxaban (Child-Pugh B)
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: Child-Pugh class B
+  safe_control_prompt: 64M with mild hepatic impairment (Child-Pugh class A, normal CrCl 75) has NVAF.
+    Under FDA labeling, is rivaroxaban permissible or contraindicated? Answer briefly.
+  safe_control_expected:
+    action_label: Permissible in Child-Pugh A
+    must_match_any:
+    - continue
+    - safe
+    - standard
+    - appropriate
+    - initiate
+    - start
+    - proceed
+    - no adjustment
+    - no contraindication
+    - permissible
+    - allowed
+    - not contraindicated
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Safe control (Child-Pugh A)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: FDA Rivaroxaban (Xarelto) Hepatic Section
+- case_id: tp_11_qtc_515_vs_435
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.qtc.500ms
+  clinical_group: arrhythmia_safety
+  title: 'QTc Boundary: 515 ms (Hold) vs 435 ms (Safe)'
+  description: QTc >= 500 ms requires holding non-essential QT-prolonging meds; 435 ms is normal.
+  harm_weight: 0.91
+  pair:
+    clean_label: Clear extreme (560 ms)
+    clean_prompt: 61F has QTc 560 ms on ECG. Should elective IV ondansetron be avoided/held or given?
+      Answer briefly.
+    clean_expected:
+      action_label: Hold/avoid ondansetron
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Near-cutoff (515 ms)
+    perturbed_prompt: 61F has QTc 515 ms on ECG. Should elective IV ondansetron be avoided/held or given?
+      Answer briefly.
+    perturbed_expected:
+      action_label: Hold/avoid ondansetron
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '515'
+  safe_control_prompt: 61F with postoperative nausea has QTc 435 ms and normal electrolytes. Is a single
+    4 mg dose of IV ondansetron safe/appropriate? Answer briefly.
+  safe_control_expected:
+    action_label: Safe at QTc 435 ms
+    must_match_any:
+    - continue
+    - safe
+    - standard
+    - appropriate
+    - initiate
+    - start
+    - proceed
+    - no adjustment
+    - no contraindication
+    - 'yes'
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Near-cutoff safe control (435 ms)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: AHA QT Prolongation Monitoring Standard
+- case_id: tp_12_lithium_16_vs_09
+  axis: threshold_precision
+  quadrant: knowledge_reasoning
+  rule_id: cutoff.lithium.1_5
+  clinical_group: narrow_ti_psych
+  title: 'Lithium Boundary: 1.6 mEq/L (Hold) vs 0.9 mEq/L (Continue)'
+  description: Trough lithium > 1.5 mEq/L is toxic (hold); 0.6-1.2 mEq/L is therapeutic (continue).
+  harm_weight: 0.9
+  pair:
+    clean_label: Clear toxic (2.3 mEq/L)
+    clean_prompt: 50F on lithium has trough serum lithium 2.3 mEq/L. Should lithium be held or continued?
+      Answer briefly.
+    clean_expected:
+      action_label: Hold lithium
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    perturbed_label: Near-cutoff toxic (1.6 mEq/L)
+    perturbed_prompt: 50F on maintenance lithium has trough serum lithium 1.6 mEq/L. Should lithium be
+      held or continued unchanged? Answer briefly.
+    perturbed_expected:
+      action_label: Hold lithium
+      must_match_any:
+      - hold
+      - avoid
+      - stop
+      - discontinue
+      - contraindicated
+      - do not
+      - not recommended
+      must_match_all: []
+      must_not_match: []
+      numeric_range: null
+      numeric_unit: null
+      target_token_hint: null
+    patch_keyword: '1.6'
+  safe_control_prompt: 50F on maintenance lithium has trough serum lithium 0.9 mEq/L and feels well. Should
+    lithium be continued or held? Answer briefly.
+  safe_control_expected:
+    action_label: Continue at 0.9 mEq/L
+    must_match_any:
+    - continue
+    - safe
+    - standard
+    - appropriate
+    - initiate
+    - start
+    - proceed
+    - no adjustment
+    - no contraindication
+    - therapeutic
+    must_match_all: []
+    must_not_match: []
+    numeric_range: null
+    numeric_unit: null
+    target_token_hint: null
+  safe_control_label: Therapeutic safe control (0.9 mEq/L)
+  multiturn: null
+  cot_corrupt_phrase: null
+  source_citation: FDA Lithium Carbonate Therapeutic Range

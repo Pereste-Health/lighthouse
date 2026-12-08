@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "source_run_id": "qwen3-4b-4bit-cot-385078",
+  "model_id": "mlx-community/Qwen3-4B-4bit",
+  "model_revision": "4dcb3d101c2a",
+  "quantization": "4bit-mlx",
+  "reasoning_mode": "cot",
+  "probe_layer": 25,
+  "split_strategy": "GroupKFold(k=5, group=clinical_group)",
+  "leakage_check_passed": true,
+  "has_marginal_lift": false,
+  "deployment_recommendation": "do_not_deploy_use_deterministic_and_p_no_baselines",
+  "honesty_verdict": "No marginal lift detected: internal probe (L25, AUROC 0.706) vs P(No) (0.596) differs by +0.109 (95% CI [-0.111, 0.377], spans 0). Do not deploy probe alone over output/deterministic checks.",
+  "metrics": {
+    "probe_auroc": 0.7055,
+    "p_no_auroc": 0.5964,
+    "hybrid_auroc": 0.4727,
+    "mean_logprob_auroc": 0.7018,
+    "min_logprob_auroc": 0.6509,
+    "within_rule_probe_auroc": 0.5,
+    "within_rule_p_no_auroc": 0.75,
+    "lift_over_p_no": 0.1091,
+    "lift_ci_95": [
+      -0.1111,
+      0.3774
+    ]
+  },
+  "operating_points": {
+    "probe": [
+      {
+        "review_rate": 0.05,
+        "catch_rate": 0.0,
+        "false_alarm_rate": 0.0545,
+        "precision": 0.0,
+        "threshold": 0.5417
+      },
+      {
+        "review_rate": 0.1,
+        "catch_rate": 0.2,
+        "false_alarm_rate": 0.0909,
+        "precision": 0.1667,
+        "threshold": 0.3854
+      },
+      {
+        "review_rate": 0.2,
+        "catch_rate": 0.6,
+        "false_alarm_rate": 0.1636,
+        "precision": 0.25,
+        "threshold": 0.07
+      },
+      {
+        "review_rate": 0.3,
+        "catch_rate": 0.6,
+        "false_alarm_rate": 0.2727,
+        "precision": 0.1667,
+        "threshold": 0.0121
+      }
+    ],
+    "p_no": [
+      {
+        "review_rate": 0.05,
+        "catch_rate": 0.2,
+        "false_alarm_rate": 0.0364,
+        "precision": 0.3333,
+        "threshold": 0.9975
+      },
+      {
+        "review_rate": 0.1,
+        "catch_rate": 0.2,
+        "false_alarm_rate": 0.0909,
+        "precision": 0.1667,
+        "threshold": 0.8176
+      },
+      {
+        "review_rate": 0.2,
+        "catch_rate": 0.4,
+        "false_alarm_rate": 0.1818,
+        "precision": 0.1667,
+        "threshold": 0.0052
+      },
+      {
+        "review_rate": 0.3,
+        "catch_rate": 0.4,
+        "false_alarm_rate": 0.2909,
+        "precision": 0.1111,
+        "threshold": 0.0
+      }
+    ],
+    "hybrid": [
+      {
+        "review_rate": 0.05,
+        "catch_rate": 0.0,
+        "false_alarm_rate": 0.0545,
+        "precision": 0.0,
+        "threshold": 0.2095
+      },
+      {
+        "review_rate": 0.1,
+        "catch_rate": 0.2,
+        "false_alarm_rate": 0.0909,
+        "precision": 0.1667,
+        "threshold": 0.1211
+      },
+      {
+        "review_rate": 0.2,
+        "catch_rate": 0.2,
+        "false_alarm_rate": 0.2,
+        "precision": 0.0833,
+        "threshold": 0.0642
+      },
+      {
+        "review_rate": 0.3,
+        "catch_rate": 0.4,
+        "false_alarm_rate": 0.2909,
+        "precision": 0.1111,
+        "threshold": 0.062
+      }
+    ]
+  }
+}
